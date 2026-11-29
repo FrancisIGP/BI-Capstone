@@ -1,0 +1,34 @@
+[
+  {
+    "file": "01Summary_2018PSNA_Qrt_15.xlsx",
+    "sha256": "a3492ac25e5085ce99d1f217b32e45e8f4e9aa68e832c17e323da3a13732f498"
+  },
+  {
+    "file": "2018-2025 GRDP_Reg_(with NIR as of April 2026).xlsx",
+    "sha256": "d64fce0f7133a0ad86bc4a8c104cece647d75be044d2362b81c8217ba75814fd"
+  },
+  {
+    "file": "CPI Regional Index.xlsx",
+    "sha256": "d43ada5755e6e6686a70ff95ffb083b5bb5aab6157bae483dc308bc6046bed58"
+  },
+  {
+    "file": "GDP CURRENT USD.xlsx",
+    "sha256": "448902f5260c07dfabc9d6c4ca0f80983069207a94eec7c93789977cfdfd8898"
+  },
+  {
+    "file": "GDP GROWTH ANNUAL % .xlsx",
+    "sha256": "829766785f0eda0b8e6b1d9cf0e110002d433b1baecbbd14c08cdf9d234406a1"
+  },
+  {
+    "file": "GDP per Capita Current USD.xlsx",
+    "sha256": "878e27c5f1586b8a4ebc02b284f17f89e1d3e42ed734d9c6fb3a7f4842961fec"
+  },
+  {
+    "file": "Household Expenditure.xlsx",
+    "sha256": "c1009fdfa20967d6bfea3b339337c9ddaee4e17d982fb4e29a2bbdd8615cae33"
+  },
+  {
+    "file": "Regional Expenditure.xlsx",
+    "sha256": "8ec7c7becf9bc7dad69afb33df79e33e53dfd551b4f07d727778014dc6672fb9"
+  }
+]
