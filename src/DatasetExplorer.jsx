@@ -6,6 +6,7 @@ import {Download} from 'lucide-react'
 import {SaveButton,usePersonal} from './Personal.jsx'
 import {exportCsv} from './exportCsv.js'
 import React,{useEffect,useMemo,useState} from 'react'
+import {psaFetch} from './psaData.js'
 import {ResponsiveContainer,AreaChart,Area,CartesianGrid,XAxis,YAxis,Tooltip,BarChart,Bar,ReferenceLine} from 'recharts'
 const groups={national:'National accounts',regional:'Regional accounts',cpi:'Commodity CPI',household:'Household spending',expenditure:'Regional expenditure growth',worldbank:'World Bank historical GDP'}
 const compact=v=>new Intl.NumberFormat('en-PH',{notation:'compact',maximumFractionDigits:2}).format(v)
@@ -14,7 +15,7 @@ export default function DatasetExplorer({initial='regional',page='overview',rest
  const [group,setGroup]=useState(restored?.group||initial),[tables,setTables]=useState([]),[id,setId]=useState(''),[item,setItem]=useState(''),[period,setPeriod]=useState(''),[mode,setMode]=useState(restored?.mode||'trend'),[error,setError]=useState(''),[loading,setLoading]=useState(true)
  const chartRef=React.useRef(null);const [markers,setMarkers]=useState(false);
  const personal=usePersonal();useEffect(()=>{setGroup(restored?.group||initial)},[initial,restored])
- useEffect(()=>{const c=new AbortController();setLoading(true);setError('');setTables([]);fetch(`${import.meta.env.BASE_URL}data/${group}.json`,{signal:c.signal}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json()}).then(t=>{setTables(t);const preferred=t.find(x=>x.id===(group==='regional'?'GRDP-1.2':group==='national'?'Summary-1.2':''))||t[0];setId(restore.current?.id||preferred.id);setLoading(false)}).catch(e=>{if(e.name!=='AbortError'){setError(e.message);setLoading(false)}});return()=>c.abort()},[group])
+ useEffect(()=>{const c=new AbortController();setLoading(true);setError('');setTables([]);psaFetch(group,{signal:c.signal}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json()}).then(t=>{setTables(t);const preferred=t.find(x=>x.id===(group==='regional'?'GRDP-1.2':group==='national'?'Summary-1.2':''))||t[0];setId(restore.current?.id||preferred.id);setLoading(false)}).catch(e=>{if(e.name!=='AbortError'){setError(e.message);setLoading(false)}});return()=>c.abort()},[group])
  const restore=React.useRef(restored)
  useEffect(()=>{const f=e=>{restore.current=e.detail;setGroup(e.detail.group);setId(e.detail.id);setMode(e.detail.mode);setItem(e.detail.item);setPeriod(e.detail.period)};window.addEventListener('gdpeso-restore',f);return()=>window.removeEventListener('gdpeso-restore',f)},[])
  useEffect(()=>{window.dispatchEvent(new CustomEvent('gdpeso-selection',{detail:{group,id,item,period,mode}}))},[group,id,item,period,mode])

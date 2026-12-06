@@ -9,6 +9,10 @@ Website: https://www.gdpeso.xyz/ · Repository: https://github.com/FrancisIGP/BI
 ## Features
 
 - **Economic dashboards:** national GDP, inflation, sectoral output, regional GRDP and household purchasing power.
+- **KPI status colours:** green / yellow / red indicators that apply the thresholds from the project's metrics table (see [KPI status rules](#kpi-status-rules)).
+- **Sectoral drivers:** GVA growth, contribution to real GDP growth, structural shares and a sub-industry "real vs. inflation alpha" table from PSNA Table 2.2.
+- **Regional disparities:** real GRDP growth against NCR, per-capita GRDP, a per-capita acceleration index and the non-NCR share of real GDP, from the PSA GRDP tables.
+- **Real vs. nominal growth gap:** peso-based Implicit Price Index (IPIN), inflation drag and real-to-nominal ratio computed from the PSA national accounts.
 - **Dataset Explorer:** searchable filters, interactive charts, underlying data tables, historical event annotations and automatic descriptive insights.
 - **Economic comparison:** regional rankings and side-by-side comparisons by indicator and year.
 - **Peso Time Machine:** estimates equivalent purchasing costs using compounded annual national inflation rates.
@@ -23,6 +27,44 @@ Website: https://www.gdpeso.xyz/ · Repository: https://github.com/FrancisIGP/BI
 - [World Bank World Development Indicators](https://data.worldbank.org/country/philippines): national economic indicators and historical GDP series.
 
 Processed snapshots are stored in `public/data/`. Coverage varies by indicator: national accounts include quarterly observations from 2000 to 2026, regional accounts include 2018–2025, and historical World Bank series may extend to 1960. Refer to the selected series and its metadata for exact units, price basis and coverage. The calculator is a national average estimate, not a measure of an individual household's inflation.
+
+## Data pipeline
+
+The source workbooks live in `data/` (three World Bank WDI files and the PSA PSNA, GRDP, regional CPI, household expenditure and regional expenditure files). `public/data/*.json` is generated from them, so the dashboard never reads the Excel files directly.
+
+```bash
+pip install openpyxl
+python scripts/build_data.py            # rebuild public/data/*.json and manifest.json
+python scripts/build_data.py --check    # rebuild in memory and compare with the committed JSON
+python scripts/build_data.py --all-tables   # also keep PSA implicit price index, share and per-capita tables
+```
+
+To serve the same data from the MySQL warehouse, see [deployment/PSA_WAREHOUSE.md](deployment/PSA_WAREHOUSE.md). The site tries the database API first and falls back to these JSON files.
+
+When a source file is updated, replace it in `data/`, run the script, then run `--check` and review the diff before committing. `manifest.json` records the SHA-256 of every source file used.
+
+## KPI status rules
+
+Status colours use the thresholds in the project's Metrics section.
+
+| KPI | Green | Yellow | Red |
+|---|---|---|---|
+| Real GDP growth | ≥ 6.0% | 4.0–5.9% | < 4.0% |
+| Inflation drag (nominal − real growth) | < 2.5 pts | 2.5–4.0 pts | > 4.0 pts |
+| Real-to-nominal ratio | > 0.70 | 0.50–0.70 | < 0.50 |
+| Real household consumption growth | ≥ 5.5% | 3.5–5.4% | < 3.5% |
+| Implied household deflator growth | < 3.0% | 3.0–5.0% | > 5.0% |
+| Sector GVA growth (agriculture, industry, services) | ≥ 6.5% | 4.0–6.4% | < 4.0% |
+| Sub-industry alpha (real growth − GDP deflator growth) | > +1.5 pts | 0.0 to +1.5 pts | < 0.0 pts |
+| Real GRDP growth vs. NCR | Faster than NCR (> +0.25 pts) | Matching NCR (within ±0.25 pts) | Slower than NCR |
+| Real per capita GRDP growth | ≥ 5.0% YoY | — | — (shown as below target) |
+| Regional per capita acceleration index (change in per-capita growth vs. national change) | > +1.0 pts (emerging hub) | 0.0 to +1.0 pts (on track) | < 0.0 pts (diverging) |
+| Non-NCR share of real GDP | Increasing over time | — | — (shown as not increasing) |
+| Gross capital formation growth | ≥ 8.0% | 4.0–7.9% | < 4.0% |
+| Investment-to-GDP ratio | ≥ 25% | 20–24.9% | < 20% |
+| CPI price burden by commodity group | — | — | > 6.0% annual change |
+
+Peso-based KPIs use annual totals of the four PSA quarters at current and constant 2018 prices. The logic is in `src/Kpi.jsx`.
 
 ## Technology stack
 
@@ -86,6 +128,8 @@ CSV/PNG restrictions are interface-level feature controls; public economic snaps
 ## Project structure
 
 - `src/` — React dashboards, account interface, admin console and shared styling.
+- `data/` — original Excel source files (World Bank and PSA).
+- `scripts/build_data.py` — converts the Excel files into `public/data/` JSON and the source manifest.
 - `public/data/` — processed economic snapshots.
 - `deployment/data/` — economic data preparation and API services, including the local account service.
 - `database/` — warehouse schema and migrations.
