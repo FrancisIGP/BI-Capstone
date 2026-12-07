@@ -30,3 +30,11 @@ Inspect the exact GitHub run and SSM invocation on failure. The host runner keep
 The initial import used 121 annual World Bank World Development Indicators observations for the Philippines covering 2015–2025 across 11 series. The source URLs and indicator metadata are recorded in the warehouse. The validated input is in deployment/data/wdi-ph-2015-2025.json. The operator-only importer, deployment/data/import_wdi.py, requires a private TLS MySQL option file and refuses to overwrite existing warehouse data.
 
 The EC2 operator installs deployment/data/api.py as /usr/local/lib/gdpeso-data/api.py and the matching systemd unit. Set up its dedicated client options at /etc/gdpeso-data/mysql.cnf, readable only by root, and load through systemd credentials. Install the exact /api/economy proxy from deployment/host/gdpeso-static.conf as part of the host rollout. The API binds to loopback and refreshes its cache from MySQL after 30 seconds. The annual data import is a snapshot with no scheduled upstream ingestion. PSA regional GRDP is pending a validated source.
+
+## PSA workbook datasets
+
+The dashboard's PSA sections (national accounts, GRDP, regional CPI, household spending, regional expenditure) are built from
+`data/*.xlsx` into `public/data/*.json` by `scripts/build_data.py`, and ship inside the static site. An optional MySQL path for the
+same data (new tables, `import_psa.py`, `/api/psa/<group>`) is described in `deployment/PSA_WAREHOUSE.md`. It needs an operator
+rollout and is not applied by CI/CD; until then the site uses the bundled JSON.
+

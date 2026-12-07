@@ -1,0 +1,30 @@
+[Unit]
+Description=GDPeso separate account API (initial single-host deployment)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gdpeso-accounts
+Group=gdpeso-accounts
+WorkingDirectory=/opt/gdpeso-accounts
+Environment=GDPESO_ENV=production
+Environment=GDPESO_ACCOUNTS_DB=/var/lib/gdpeso-accounts/accounts.sqlite3
+Environment=GDPESO_ALLOWED_ORIGINS=https://www.gdpeso.xyz
+Environment=GDPESO_DATA_DIR=/var/lib/gdpeso-accounts/datasets
+ExecStart=/opt/gdpeso-accounts/venv/bin/gunicorn --bind 127.0.0.1:18184 --workers 1 --threads 2 --timeout 30 accounts:app
+StateDirectory=gdpeso-accounts
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+TasksMax=24
+
+[Install]
+WantedBy=multi-user.target

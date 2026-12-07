@@ -1,0 +1,16 @@
+.economic-label{display:inline-flex;align-items:center;gap:6px}.econ-info{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:25px;height:25px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted,#64748b);cursor:pointer;vertical-align:middle}.econ-info:hover{background:#10a37f18;color:var(--accent,#10a37f)}.econ-info:focus-visible,.source-trigger:focus-visible{outline:2px solid var(--accent,#10a37f);outline-offset:2px}.econ-dialog{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid var(--edge,#8885);border-radius:16px;background:var(--surface,#fff);color:var(--ink,#172337);box-shadow:0 20px 70px #0005}.econ-dialog::backdrop{background:#0007}.econ-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.econ-dialog h3{font-size:20px;font-weight:700}.econ-dialog h4{display:flex;align-items:center;gap:8px;font-weight:650;margin-top:18px}.econ-dialog p{font-size:14px;line-height:1.6;margin:8px 0;color:var(--muted,#64748b)}.econ-dialog a{color:var(--accent,#2563eb);text-decoration:underline;font-size:14px}.source-trigger{cursor:pointer}.theme-toggle.admin-help-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:40px;height:40px;padding:0 12px;color:#10a37f;border:1px solid #10a37f55;background:#10a37f12;border-radius:9px;white-space:nowrap}.admin-help-button svg{flex-shrink:0}.admin-help-button span{font-size:12px;font-weight:650}@media(max-width:600px){.admin-help-button span{display:none}.theme-toggle.admin-help-button{padding:0 8px}}
+
+/* Match the active GDPeso theme, including native top-layer dialogs. */
+.econ-dialog{background-color:var(--surface,#fff);color:var(--ink,#17253c);font-weight:400;color-scheme:light;outline:none}
+.econ-dialog h3{color:var(--ink);line-height:1.35;margin:0}
+.econ-dialog h4{color:var(--ink);font-size:13px;line-height:1.5}
+.econ-dialog p{color:var(--muted);font-weight:400}
+.econ-dialog .econ-info{width:32px;height:32px;color:var(--muted);border:1px solid var(--edge);border-radius:8px}
+.econ-dialog .econ-info:hover{color:var(--accent);background:#88888818}
+:root[data-theme=dark] .econ-dialog{color-scheme:dark;background:#2f2f2f;color:#ececec;border-color:#424242}
+:root[data-theme=dark] .econ-dialog::backdrop{background:#0009}
+:root[data-theme=dark] .econ-dialog :is(h3,h4){color:#ececec}
+:root[data-theme=dark] .econ-dialog p{color:#b4b4b4}
+:root[data-theme=dark] .econ-dialog a{color:#62d9b5}
+
+.source-details h4{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--ink)}.source-details p{font-size:14px;line-height:1.6;color:var(--muted);margin:8px 0}.source-details a{color:var(--accent);text-decoration:underline;font-size:14px}.econ-dialog h3,.econ-dialog h4,.econ-dialog p{font-weight:inherit}.econ-dialog h3{font-weight:700}.econ-dialog h4{font-weight:650}
